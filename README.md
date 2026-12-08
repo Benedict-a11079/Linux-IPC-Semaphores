@@ -99,6 +99,8 @@ int main() {
 
 
 ## OUTPUT
+<img width="364" height="309" alt="image" src="https://github.com/user-attachments/assets/283645d1-5bd1-48cf-975f-b067b3abc62b" />
+
 $ ./sem.o 
 <img width="364" height="309" alt="image" src="https://github.com/user-attachments/assets/1bad26e7-0d9c-424d-adf4-2ac4d97a4061" />
 
