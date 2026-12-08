@@ -21,41 +21,41 @@ Execute the C Program for the desired output.
 # PROGRAM:
 
 ## Write a C program that implements a producer-consumer system with two processes using Semaphores.
- #include <stdio.h>
- #include <stdlib.h>
- #include <unistd.h>
- #include <sys/types.h>
- #include <sys/ipc.h>
- #include <sys/sem.h>
- #include <sys/shm.h>
- #include <sys/wait.h>
+     #include <stdio.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    #include <sys/types.h>
+    #include <sys/ipc.h>
+    #include <sys/sem.h>
+    #include <sys/shm.h>
+    #include <sys/wait.h>
 
-#define BUFFER_SIZE 3
-
-union semun {
-    int val;
-};
-
-struct shared {
-    int buffer[BUFFER_SIZE];
-    int in, out;
-};
-
-void sem_wait(int semid, int num) {
-    struct sembuf sb = {num, -1, 0};
-    semop(semid, &sb, 1);
-}
-
-void sem_signal(int semid, int num) {
-    struct sembuf sb = {num, 1, 0};
-    semop(semid, &sb, 1);
-}
-
-int main() {
-    int shmid = shmget(IPC_PRIVATE, sizeof(struct shared), 0666|IPC_CREAT);
-    struct shared *s = (struct shared*)shmat(shmid, NULL, 0);
-    s->in = 0; 
-    s->out = 0;
+    #define BUFFER_SIZE 3
+    
+    union semun {
+        int val;
+    };
+    
+    struct shared {
+        int buffer[BUFFER_SIZE];
+        int in, out;
+    };
+    
+    void sem_wait(int semid, int num) {
+        struct sembuf sb = {num, -1, 0};
+        semop(semid, &sb, 1);
+    }
+    
+    void sem_signal(int semid, int num) {
+        struct sembuf sb = {num, 1, 0};
+        semop(semid, &sb, 1);
+    }
+    
+    int main() {
+        int shmid = shmget(IPC_PRIVATE, sizeof(struct shared), 0666|IPC_CREAT);
+        struct shared *s = (struct shared*)shmat(shmid, NULL, 0);
+        s->in = 0; 
+        s->out = 0;
     
     int semid = semget(IPC_PRIVATE, 3, 0666|IPC_CREAT);
     union semun su;
@@ -99,10 +99,8 @@ int main() {
 
 
 ## OUTPUT
-<img width="364" height="309" alt="image" src="https://github.com/user-attachments/assets/283645d1-5bd1-48cf-975f-b067b3abc62b" />
 
-$ ./sem.o 
-<img width="364" height="309" alt="image" src="https://github.com/user-attachments/assets/1bad26e7-0d9c-424d-adf4-2ac4d97a4061" />
+<img width="1088" height="923" alt="image" src="https://github.com/user-attachments/assets/69d91d72-09de-43ba-85f0-7facf1ceb38c" />
 
 
 $ ipcs
